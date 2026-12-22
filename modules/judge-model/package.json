@@ -1,0 +1,55 @@
+{
+  "name": "@lf/judge-model-module",
+  "private": true,
+  "version": "0.1.0",
+  "publishTo": "ghcr.io/listen-fire/judge-model",
+  "license": "Apache-2.0",
+  "description": "The judge role filled by a language model (`judge=@lf/model`): the identity judge's rules and prompts, asking the host's models role, as a TypeScript module the module kit builds into a WebAssembly component.",
+  "engines": {
+    "node": ">=24.20.0 <25"
+  },
+  "scripts": {
+    "code:type-check": "tsc --pretty --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "build:component": "lf-build-component"
+  },
+  "type": "commonjs",
+  "lf": {
+    "name": "@lf/model",
+    "role": "judge",
+    "component": "dist/judge-model.wasm",
+    "capabilities": [
+      "models"
+    ],
+    "kit": {
+      "models": [
+        {
+          "data": {
+            "match_index": 1,
+            "confidence": 0.9,
+            "reasoning": "the same domain"
+          }
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@listen-fire/engine": "^0.18.0",
+    "@listen-fire/engine-contracts": "^0.18.0",
+    "@listen-fire/module-kit": "^0.18.0",
+    "@listen-fire/module-runtime": "^0.13.0",
+    "@types/jest": "29.5.14",
+    "@types/node": "20.16.5",
+    "componentize-qjs": "0.6.1",
+    "esbuild": "0.27.4",
+    "typescript": "5.5.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/listen-fire/judge-model.git",
+    "directory": "modules/judge-model"
+  }
+}
